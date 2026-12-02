@@ -80,3 +80,75 @@ yt-lockup-view-model:hover .ytq-add-btn,
 #ytq-toast.ytq-toast-removed {
   background: rgba(45, 45, 45, 0.95);
 }
+
+#ytq-next-banner {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  z-index: 2147483647;
+  width: 300px;
+  padding: 12px 14px;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  background: rgba(15, 15, 15, 0.92);
+  color: #ffffff;
+  font-family: "Roboto", "Arial", sans-serif;
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.55);
+  backdrop-filter: blur(8px);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.ytq-next-label {
+  font-size: 11.5px;
+  font-weight: 700;
+  color: #3ea6ff;
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+}
+
+.ytq-next-title {
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.35;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.ytq-next-actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 4px;
+}
+
+.ytq-next-play,
+.ytq-next-cancel {
+  flex: 1;
+  padding: 6px 10px;
+  border-radius: 6px;
+  border: 1px solid transparent;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.ytq-next-play {
+  background: #e62117;
+  color: #ffffff;
+}
+
+.ytq-next-play:hover {
+  background: #cc1c13;
+}
+
+.ytq-next-cancel {
+  background: rgba(255, 255, 255, 0.12);
+  color: #f1f1f1;
+}
+
+.ytq-next-cancel:hover {
+  background: rgba(255, 255, 255, 0.22);
+}
