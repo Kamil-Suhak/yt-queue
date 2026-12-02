@@ -1,0 +1,82 @@
+.ytq-thumb-host {
+  position: relative !important;
+}
+
+.ytq-add-btn {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  z-index: 2000;
+  padding: 5px 9px;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: 6px;
+  background: rgba(15, 15, 15, 0.86);
+  color: #ffffff;
+  font-family: "Roboto", "Arial", sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: 0.2px;
+  cursor: pointer;
+  opacity: 0;
+  pointer-events: auto;
+  backdrop-filter: blur(4px);
+  transition: opacity 0.15s ease, background-color 0.15s ease, transform 0.1s ease;
+}
+
+.ytq-thumb-host:hover .ytq-add-btn,
+ytd-rich-item-renderer:hover .ytq-add-btn,
+ytd-video-renderer:hover .ytq-add-btn,
+ytd-compact-video-renderer:hover .ytq-add-btn,
+yt-lockup-view-model:hover .ytq-add-btn,
+.ytq-add-btn:focus-visible,
+.ytq-add-btn.ytq-queued {
+  opacity: 1;
+}
+
+.ytq-add-btn:hover {
+  background: rgba(30, 30, 30, 0.96);
+  transform: scale(1.03);
+}
+
+.ytq-add-btn.ytq-queued {
+  background: rgba(16, 138, 62, 0.92);
+  border-color: rgba(255, 255, 255, 0.35);
+}
+
+.ytq-add-btn.ytq-queued:hover {
+  background: rgba(200, 40, 40, 0.92);
+}
+
+#ytq-toast {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  z-index: 999999;
+  max-width: 340px;
+  padding: 10px 14px;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: rgba(16, 138, 62, 0.95);
+  color: #ffffff;
+  font-family: "Roboto", "Arial", sans-serif;
+  font-size: 13px;
+  font-weight: 500;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.45);
+  opacity: 0;
+  transform: translateY(8px);
+  pointer-events: none;
+  transition: opacity 0.18s ease, transform 0.18s ease;
+}
+
+#ytq-toast.ytq-toast-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+#ytq-toast.ytq-toast-removed {
+  background: rgba(45, 45, 45, 0.95);
+}

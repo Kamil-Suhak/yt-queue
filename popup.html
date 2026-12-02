@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>YouTube Queue</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <header class="header">
+      <div class="title-row">
+        <h1>YouTube Queue</h1>
+        <span id="count-badge" class="badge">0</span>
+      </div>
+      <div class="actions">
+        <button id="copy-md-btn" class="btn btn-primary" type="button">
+          Copy Markdown
+        </button>
+        <button
+          id="import-tabs-btn"
+          class="btn btn-secondary"
+          type="button"
+          title="Add all currently open YouTube video/Short tabs to the queue"
+        >
+          + Open Tabs
+        </button>
+        <button id="clear-btn" class="btn btn-danger" type="button">
+          Clear
+        </button>
+      </div>
+    </header>
+
+    <main>
+      <ul id="queue-list" class="queue-list"></ul>
+      <p id="empty-state" class="empty-state" hidden>
+        Queue is empty. Hover over any YouTube thumbnail and click
+        <strong>+ Queue</strong>.
+      </p>
+    </main>
+
+    <script src="popup.js"></script>
+  </body>
+</html>
