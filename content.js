@@ -3,7 +3,11 @@
   const AUTOPLAY_KEY = "ytAutoPlay";
   const BTN_CLASS = "ytq-add-btn";
   const QUEUED_CLASS = "ytq-queued";
-  const THUMB_SELECTOR = "ytd-thumbnail, yt-thumbnail-view-model";
+  const THUMB_SELECTOR = [
+    "ytd-thumbnail",
+    "yt-thumbnail-view-model",
+    ".shortsLockupViewModelHostThumbnailContainer",
+  ].join(", ");
   const RENDERER_SELECTOR = [
     "ytd-rich-item-renderer",
     "ytd-video-renderer",
@@ -205,6 +209,7 @@
       "#video-title",
       "a.yt-lockup-metadata-view-model__title",
       ".yt-lockup-metadata-view-model__title",
+      ".shortsLockupViewModelHostMetadataTitle",
       'h3 a[href*="/watch"]',
       'h3 a[href*="/shorts"]',
       'a[href*="/watch"][title]',
@@ -389,18 +394,6 @@
       btn.type = "button";
       btn.className = BTN_CLASS;
 
-      // Prevent YouTube's thumbnail link/ripple handlers from navigating.
-      for (const evt of ["mousedown", "pointerdown", "mouseup"]) {
-        btn.addEventListener(evt, (e) => {
-          e.stopPropagation();
-        });
-      }
-      btn.addEventListener("click", (e) => {
-        e.preventDefault();
-        e.stopPropagation();
-        toggleQueueItem(thumb, btn);
-      });
-
       thumb.classList.add("ytq-thumb-host");
       thumb.appendChild(btn);
     }
@@ -479,6 +472,40 @@
         advanceToNextVideo(parsed.id);
       }
     });
+
+    // Intercept + Queue button clicks at window capture phase so YouTube's SPA router never navigates.
+    for (const evt of ["mousedown", "pointerdown", "mouseup", "pointerup"]) {
+      window.addEventListener(
+        evt,
+        (e) => {
+          if (
+            e.button === 0 &&
+            e.target instanceof Element &&
+            e.target.closest(`.${BTN_CLASS}`)
+          ) {
+            e.preventDefault();
+            e.stopPropagation();
+            e.stopImmediatePropagation();
+          }
+        },
+        true
+      );
+    }
+
+    window.addEventListener(
+      "click",
+      (e) => {
+        if (!(e.target instanceof Element)) return;
+        const btn = e.target.closest(`.${BTN_CLASS}`);
+        if (!btn) return;
+        e.preventDefault();
+        e.stopPropagation();
+        e.stopImmediatePropagation();
+        const thumb = btn.closest(THUMB_SELECTOR);
+        if (thumb) toggleQueueItem(thumb, btn);
+      },
+      true
+    );
 
     // Intercept middle-click (button 1) on video/short thumbnails, titles, and previews.
     document.addEventListener(

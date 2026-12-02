@@ -6,7 +6,7 @@
   position: absolute;
   top: 8px;
   left: 8px;
-  z-index: 2000;
+  z-index: 9999;
   padding: 5px 9px;
   border: 1px solid rgba(255, 255, 255, 0.22);
   border-radius: 6px;
@@ -28,6 +28,11 @@
 ytd-rich-item-renderer:hover .ytq-add-btn,
 ytd-video-renderer:hover .ytq-add-btn,
 ytd-compact-video-renderer:hover .ytq-add-btn,
+ytd-grid-video-renderer:hover .ytq-add-btn,
+ytd-playlist-video-renderer:hover .ytq-add-btn,
+ytd-playlist-panel-video-renderer:hover .ytq-add-btn,
+ytd-reel-item-renderer:hover .ytq-add-btn,
+ytm-shorts-lockup-view-model:hover .ytq-add-btn,
 yt-lockup-view-model:hover .ytq-add-btn,
 .ytq-add-btn:focus-visible,
 .ytq-add-btn.ytq-queued {
