@@ -10,7 +10,16 @@
     <header class="header">
       <div class="title-row">
         <h1>YouTube Queue</h1>
-        <span id="count-badge" class="badge">0</span>
+        <div class="header-right">
+          <label
+            class="toggle-label"
+            title="Auto-remove finished video and redirect to next in queue after 5s (Alt+N to skip)"
+          >
+            <input type="checkbox" id="autoplay-toggle" />
+            <span>Auto-next</span>
+          </label>
+          <span id="count-badge" class="badge">0</span>
+        </div>
       </div>
       <div class="actions">
         <button id="copy-md-btn" class="btn btn-primary" type="button">

@@ -29,6 +29,27 @@ body {
   justify-content: space-between;
 }
 
+.header-right {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.toggle-label {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 12px;
+  color: #cccccc;
+  cursor: pointer;
+  user-select: none;
+}
+
+.toggle-label input {
+  accent-color: #e62117;
+  cursor: pointer;
+}
+
 h1 {
   margin: 0;
   font-size: 15px;

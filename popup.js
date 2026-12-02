@@ -1,8 +1,10 @@
 const STORAGE_KEY = "ytQueue";
+const AUTOPLAY_KEY = "ytAutoPlay";
 
 const queueListEl = document.getElementById("queue-list");
 const emptyStateEl = document.getElementById("empty-state");
 const countBadgeEl = document.getElementById("count-badge");
+const autoplayToggle = document.getElementById("autoplay-toggle");
 const copyMdBtn = document.getElementById("copy-md-btn");
 const importTabsBtn = document.getElementById("import-tabs-btn");
 const clearBtn = document.getElementById("clear-btn");
@@ -196,9 +198,17 @@ function render(queue) {
 }
 
 async function loadQueue() {
-  const data = await chrome.storage.local.get({ [STORAGE_KEY]: [] });
+  const data = await chrome.storage.local.get({
+    [STORAGE_KEY]: [],
+    [AUTOPLAY_KEY]: true,
+  });
+  autoplayToggle.checked = Boolean(data[AUTOPLAY_KEY]);
   render(data[STORAGE_KEY]);
 }
+
+autoplayToggle.addEventListener("change", async () => {
+  await chrome.storage.local.set({ [AUTOPLAY_KEY]: autoplayToggle.checked });
+});
 
 async function removeItem(id) {
   await saveQueue(currentQueue.filter((item) => item.id !== id));
